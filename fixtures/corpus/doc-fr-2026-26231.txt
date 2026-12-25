@@ -1,0 +1,3 @@
+Airworthiness Directives; ATR-GIE Avions de Transport Régional Airplanes
+
+The FAA is adopting a new airworthiness directive (AD) for all ATR--GIE Avions de Transport R[eacute]gional Model ATR42 and ATR72 airplanes. This AD was prompted by reports of uncommanded nose landing gear (NLG) retraction. This AD requires a leakage test of certain landing gear selector valves (LGSVs) and replacement, as applicable, and limits the installation of affected parts under certain conditions. The FAA is issuing this AD to address the unsafe condition on these products.

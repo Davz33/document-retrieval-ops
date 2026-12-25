@@ -1,0 +1,21 @@
+.venv
+__pycache__/
+*.pyc
+.env
+.env.*
+dist/
+.pytest_cache/
+*.egg-info/
+build/
+.demo-output/
+cpp/build/
+rattle/retrieve_loop/retrieve_loop
+rattle/retrieve_loop/retrieve_loop.dSYM/
+fixtures/bench/data/
+
+# planning files — keep local, do not publish
+PLAN.md
+AGENTS.md
+CLAUDE.md
+docs/jd-mapping.md
+***REMOVED***

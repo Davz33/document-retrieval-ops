@@ -1,0 +1,36 @@
+{
+  "queries": [
+    {
+      "id": "q-contract-retention",
+      "query": "how long are signed contracts kept",
+      "golden": true,
+      "expect_doc_id": "doc-retention-policy",
+      "expect_snippet_contains": "seven years"
+    },
+    {
+      "id": "q-reading-room",
+      "query": "when is the reading room open",
+      "golden": false,
+      "expect_doc_id": "doc-reading-room",
+      "expect_snippet_contains": "tuesday"
+    },
+    {
+      "id": "q-missing-type",
+      "query": "reading room hours",
+      "record_type": "ledger",
+      "expect_miss": "no type match"
+    },
+    {
+      "id": "q-missing-date",
+      "query": "lindenhof retention seven years signed contracts kept",
+      "date_from": "2024-01-01",
+      "date_to": "2024-12-31",
+      "expect_miss": "out of range"
+    },
+    {
+      "id": "q-missing-terms",
+      "query": "zebra quilt",
+      "expect_miss": "no term hit"
+    }
+  ]
+}

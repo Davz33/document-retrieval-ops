@@ -1,0 +1,3 @@
+Removing the Freight Car Wheel Discoloration Defect and the Accompanying “H” Stencil Requirement
+
+FRA proposes removing the outdated use of discoloration to identify defective freight car wheels. Although discoloration indicates thermal damage in older-style straight-plate (SP) wheels, these are no longer used on railroad freight cars. Consequently, FRA also proposes eliminating the 1-inch "H" stencil requirement, which was originally used to distinguish heat-treated curved-plate (HTCP) wheels from SP wheels, allowing them to continue in service when discolored.

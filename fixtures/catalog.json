@@ -1,0 +1,1779 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc-citation-guide",
+      "record_type": "guide",
+      "date": "2021-06-01"
+    },
+    {
+      "doc_id": "doc-fr-2026-25872",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25873",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25874",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25875",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25876",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25877",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25878",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25879",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25880",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25881",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25882",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25883",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25884",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25885",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25886",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25887",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25888",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25889",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25890",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25891",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25892",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25893",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25894",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25895",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25896",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25897",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25898",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25899",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25900",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25901",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25902",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25903",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25904",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25905",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25906",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25907",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25908",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25909",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25910",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25911",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25912",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25913",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25914",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25916",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25917",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25918",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25919",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25920",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25921",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25922",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25923",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25924",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25925",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25928",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25929",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25930",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25931",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25932",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25933",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25934",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25935",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25936",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25937",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25938",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25939",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25940",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25941",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25942",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25943",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25944",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25945",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25946",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25948",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25949",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25950",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25951",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25952",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25953",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25954",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25955",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25956",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25957",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25958",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25959",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25960",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25961",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25962",
+      "record_type": "notice",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25963",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25964",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25965",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25966",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25967",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25968",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25969",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25970",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25971",
+      "record_type": "rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25972",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25973",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25975",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25976",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-25977",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25978",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25979",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25980",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25981",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25982",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25984",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25985",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25986",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25987",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25988",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25989",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25990",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25991",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25992",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25993",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25994",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25995",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25996",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25997",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25998",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-25999",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26000",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26001",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26002",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26003",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26004",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26005",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26006",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26007",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26008",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26009",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26010",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26011",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26012",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26013",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26014",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26015",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26016",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26017",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26018",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26019",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26020",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26021",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26022",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26023",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26024",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26025",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26026",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26027",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26028",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26029",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26030",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26031",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26032",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26033",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26034",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26035",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26036",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26037",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26038",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26039",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26040",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26041",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26042",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26043",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26045",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26046",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26047",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26048",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26049",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26050",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26051",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26052",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26053",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26054",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26055",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26056",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26057",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26058",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26059",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26060",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26061",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26062",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26063",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26064",
+      "record_type": "proposed rule",
+      "date": "2026-12-21"
+    },
+    {
+      "doc_id": "doc-fr-2026-26065",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26066",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26067",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26068",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26069",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26070",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26071",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26072",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26073",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26074",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26075",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26076",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26077",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26078",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26079",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26080",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26081",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26082",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26083",
+      "record_type": "notice",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26084",
+      "record_type": "proposed rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26085",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26086",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26087",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26088",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26089",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26090",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26091",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26092",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26093",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26094",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26095",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26096",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26097",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26098",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26099",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26100",
+      "record_type": "rule",
+      "date": "2026-12-22"
+    },
+    {
+      "doc_id": "doc-fr-2026-26101",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26102",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26103",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26104",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26105",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26106",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26107",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26108",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26109",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26110",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26111",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26112",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26113",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26114",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26115",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26116",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26117",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26118",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26119",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26120",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26121",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26122",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26123",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26124",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26125",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26126",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26127",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26128",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26129",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26130",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26131",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26132",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26133",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26134",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26135",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26136",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26137",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26138",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26139",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26140",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26141",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26142",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26143",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26144",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26145",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26146",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26147",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26148",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26149",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26150",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26151",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26152",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26153",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26154",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26155",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26156",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26157",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26158",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26159",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26160",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26161",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26162",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26163",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26164",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26165",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26166",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26167",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26168",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26169",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26170",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26171",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26172",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26173",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26174",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26175",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26176",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26177",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26178",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26179",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26180",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26181",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26182",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26183",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26184",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26185",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26186",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26188",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26189",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26190",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26191",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26192",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26193",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26194",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26195",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26196",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26197",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26199",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26200",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26202",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26203",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26204",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26205",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26206",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26207",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26208",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26209",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26210",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26211",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26212",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26213",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26214",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26215",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26216",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26217",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26218",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26219",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26220",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26221",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26222",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26223",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26224",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26225",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26226",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26227",
+      "record_type": "proposed rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26228",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26230",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26231",
+      "record_type": "rule",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-fr-2026-26236",
+      "record_type": "notice",
+      "date": "2026-12-23"
+    },
+    {
+      "doc_id": "doc-hold-notice",
+      "record_type": "notice",
+      "date": "2022-11-03"
+    },
+    {
+      "doc_id": "doc-intake-checklist",
+      "record_type": "checklist",
+      "date": "2020-01-15"
+    },
+    {
+      "doc_id": "doc-reading-room",
+      "record_type": "notice",
+      "date": "2023-04-18"
+    },
+    {
+      "doc_id": "doc-retention-policy",
+      "record_type": "policy",
+      "date": "2019-03-12"
+    }
+  ]
+}

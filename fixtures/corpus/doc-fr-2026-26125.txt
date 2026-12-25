@@ -1,0 +1,3 @@
+Procurement List; Deletions
+
+This action deletes product(s) and service(s) from the Procurement List that were furnished by nonprofit agencies employing persons who are blind or have other severe disabilities.

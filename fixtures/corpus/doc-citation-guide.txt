@@ -1,0 +1,6 @@
+Lindenhof Records Office — citation guide
+Document id: doc-citation-guide
+
+A cited snippet names the document id and the passage number, then quotes the passage. Clerks do not cite a box without an id.
+
+If two passages share the same terms, the higher overlap score is listed first. Ties keep document id order.
