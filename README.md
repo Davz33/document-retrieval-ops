@@ -114,6 +114,8 @@ npx wrangler deploy
 
 `wrangler.jsonc` builds the image from the repo root with `.dockerignore`, pins the public host in `src/index.ts`, and proxies WebSockets to Shiny.
 
+For a Terraform-managed copy (separate Worker named `<repo>-workbench-tf`), see `cloudflare/terraform/README.md`. The script there builds and pushes the same Dockerfile, applies the Worker, Version and deployment with the Cloudflare Terraform provider, and registers the Durable Object container application through the API.
+
 ## Honesty
 
 Golden citation files are invented. The larger corpus is public Federal Register text. Ranking is BM25 over passages, not a search engine.

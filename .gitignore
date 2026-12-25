@@ -22,3 +22,7 @@ cloudflare/node_modules/
 cloudflare/.wrangler/
 cloudflare/dist/
 .wrangler/
+cloudflare/terraform/.terraform/
+cloudflare/terraform/*.tfstate
+cloudflare/terraform/*.tfstate.*
+cloudflare/terraform/bundle/

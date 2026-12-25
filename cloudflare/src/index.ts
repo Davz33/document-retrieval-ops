@@ -1,8 +1,14 @@
 import { DurableObject } from "cloudflare:workers";
 
 interface Env {
-  WORKBENCH: DurableObjectNamespace<WorkbenchContainer>;
+  WORKBENCH?: DurableObjectNamespace<WorkbenchContainer>;
+  WORKBENCH_IMAGE?: string;
+  PUBLIC_HOST?: string;
 }
+
+type ExportBindings = {
+  WorkbenchContainer: DurableObjectNamespace<WorkbenchContainer>;
+};
 
 const PORT = 8080;
 const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
@@ -37,13 +43,17 @@ export class WorkbenchContainer extends DurableObject<Env> {
   private async startAndWaitForPort(): Promise<void> {
     const container = this.ctx.container!;
     if (!container.running) {
+      const image = container.images?.base ?? this.env.WORKBENCH_IMAGE;
+      if (!image) {
+        throw new Error("No container image configured for WorkbenchContainer");
+      }
       container.start({
-        image: container.images.base,
+        image,
         instance: "basic",
         enableInternet: false,
         env: {
           SHINY_WEBSOCKET_CHECK_ORIGIN: "enforce",
-          SHINY_WEBSOCKET_ALLOWED_ORIGINS: PUBLIC_HOST,
+          SHINY_WEBSOCKET_ALLOWED_ORIGINS: this.env.PUBLIC_HOST ?? PUBLIC_HOST,
         },
       });
     }
@@ -70,11 +80,13 @@ export class WorkbenchContainer extends DurableObject<Env> {
 }
 
 export default {
-  fetch(request: Request, env: Env): Promise<Response> {
+  fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/_health") {
       return Promise.resolve(new Response("ok"));
     }
-    return env.WORKBENCH.getByName("primary").fetch(request);
+    const namespace =
+      env.WORKBENCH ?? (ctx.exports as unknown as ExportBindings).WorkbenchContainer;
+    return namespace.getByName("primary").fetch(request);
   },
 } satisfies ExportedHandler<Env>;
