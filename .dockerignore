@@ -1,0 +1,12 @@
+*
+!app
+!app/**
+!src
+!src/**
+!fixtures
+!fixtures/**
+!pyproject.toml
+fixtures/bench/data
+**/__pycache__
+**/*.pyc
+**/*.egg-info

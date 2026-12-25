@@ -1,0 +1,65 @@
+# Copy to .github/workflows/block-coauthor-trailers.yml on every Davz33 repo.
+# GitHub.com has no server-side pre-receive hooks; this workflow is the remote gate.
+
+name: Block Co-authored-by and cursoragent
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  verify-commit-messages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify commits on push
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.event.after }}"
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            RANGE="$AFTER"
+          else
+            RANGE="${BEFORE}..${AFTER}"
+          fi
+          chmod +x scripts/verify-commits-no-coauthor-trailers.sh 2>/dev/null || true
+          if [ -f scripts/verify-commits-no-coauthor-trailers.sh ]; then
+            scripts/verify-commits-no-coauthor-trailers.sh "$BEFORE" "$AFTER"
+          else
+            if git log "$RANGE" --format=%B | grep -Eiq '^Co-authored-by:'; then
+              echo "Blocked: Co-authored-by trailer in commit message."
+              exit 1
+            fi
+            for sha in $(git rev-list "$RANGE"); do
+              if git log -1 --format='%ae %ce %an' "$sha" | grep -Eiq 'cursoragent|cursor\.com|cursor agent'; then
+                echo "Blocked: cursor tool identity on $sha"
+                exit 1
+              fi
+            done
+            echo "OK"
+          fi
+
+      - name: Verify PR commits
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="${{ github.event.pull_request.base.sha }}"
+          HEAD="${{ github.event.pull_request.head.sha }}"
+          if git log "${BASE}..${HEAD}" --format=%B | grep -Eiq '^Co-authored-by:'; then
+            echo "Blocked: Co-authored-by trailer in PR commits."
+            exit 1
+          fi
+          for sha in $(git rev-list "${BASE}..${HEAD}"); do
+            if git log -1 --format='%ae %ce %an' "$sha" | grep -Eiq 'cursoragent|cursor\.com|cursor agent'; then
+              echo "Blocked: cursor tool identity on $sha"
+              exit 1
+            fi
+          done
+          echo "OK"

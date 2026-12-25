@@ -10,7 +10,7 @@ The loop is lexical. It does not call a model and it does not talk to a network.
 
 ![Live Shiny search workbench with query-tied slot, score and confidence charts](docs/screenshots/workbench.png)
 
-Live demo: <https://matched-stuck-equality-garden.trycloudflare.com> — hosted Shiny search workbench (Cloudflare Quick Tunnel; live while the local demo runs).
+Live demo: <https://document-retrieval-ops-workbench.telezueri.workers.dev> — Cloudflare-hosted Shiny search workbench (Cloudflare Containers; wakes on the first request after idle).
 
 ## Quick start
 
@@ -101,6 +101,18 @@ Optional. From this folder:
 docker run --rm -v "$PWD":/app -w /app python:3.12-slim \
   bash -lc 'pip install -e . && python -m document_retrieval_ops --batch'
 ```
+
+## Cloudflare Containers
+
+The hosted workbench runs on Cloudflare Containers (one `basic` instance, sleeps after 10 minutes idle). To redeploy from the repo root:
+
+```bash
+cd cloudflare
+npm install
+npx wrangler deploy
+```
+
+`wrangler.jsonc` builds the image from the repo root with `.dockerignore`, pins the public host in `src/index.ts`, and proxies WebSockets to Shiny.
 
 ## Honesty
 
