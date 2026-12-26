@@ -28,6 +28,8 @@ rustc -C opt-level=3 -o rattle/retrieve_loop/retrieve_loop rattle/retrieve_loop/
 ./rattle/retrieve_loop/retrieve_loop --batch
 ```
 
+The host build also implements `--suggest`, `--facets`, `--context N`, and `--page`/`--page-size`, and matches the Python and C++ output byte for byte. The host crate is split into `src/main.rs`, `src/retrieval.rs`, `src/desk.rs`, and `src/json_parse.rs`; `src/main.rt` keeps the single-file dialect source in step.
+
 `pytest tests/test_rattle.py` builds the host binary and checks the golden fixtures.
 
 `python -m document_retrieval_ops bench` times Python, C++, and this host binary on the same generated corpus.

@@ -7,14 +7,19 @@ from pathlib import Path
 
 from document_retrieval_ops.dashboard_theme import DASHBOARD_CSS
 from document_retrieval_ops.desk_charts import PALETTE, bars, chart_row, donut
+from document_retrieval_ops.facets import catalog_facet_counts
 from document_retrieval_ops.highlight import highlight_html
 from document_retrieval_ops.loop import (
     BatchSummary,
     CorpusStats,
     Hit,
     Miss,
+    collection_stats,
+    ingest_corpus,
+    load_catalog,
     tokenize,
 )
+from document_retrieval_ops.suggest import suggest_terms
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_PATH = ROOT / ".demo-output" / "batch-report.html"
@@ -82,6 +87,40 @@ def operator_close_html(summary: BatchSummary) -> str:
     )
 
 
+def _facet_strip() -> str:
+    """Corpus shelf counts from the catalog, shown once above the cards."""
+    catalog = load_catalog()
+    if not catalog:
+        return ""
+    facets = catalog_facet_counts(catalog)
+    types = facets["record_type"]
+    years = facets["year"]
+    type_chips = "".join(
+        f'<li><span>{html.escape(name)}</span><b>{count}</b></li>' for name, count in types
+    )
+    year_chips = "".join(
+        f'<li><span>{html.escape(name)}</span><b>{count}</b></li>' for name, count in years[:6]
+    )
+    return (
+        '<section class="facet-strip" aria-label="Corpus facets">'
+        f'<div><h2>Record types in the catalogue</h2><ul class="facet-list">{type_chips}</ul></div>'
+        f'<div><h2>File years</h2><ul class="facet-list">{year_chips}</ul></div>'
+        "</section>"
+    )
+
+
+def _suggest_html(query: str, df: dict[str, int]) -> str:
+    rows = suggest_terms(query, df)
+    if not rows:
+        return ""
+    chips = "".join(
+        f'<span class="sug-chip"><s>{html.escape(term)}</s> &rarr; '
+        f'<b>{html.escape(" or ".join(picks))}</b></span>'
+        for term, picks in rows
+    )
+    return f'<p class="suggest-line">Did you mean {chips}</p>'
+
+
 def render_report(
     rows: list[dict[str, object]],
     outcomes: list[tuple[str, list[Hit] | Miss]],
@@ -90,6 +129,7 @@ def render_report(
 ) -> str:
     weakest = summary.weakest_id if summary.weakest_id is not None else "none"
     cards: list[str] = []
+    _n, _avgdl, vocab_df = collection_stats(ingest_corpus())
     if not rows:
         cards.append(
             '<p class="empty-state">No query rows in this batch. '
@@ -100,6 +140,7 @@ def render_report(
         qtext = html.escape(query)
         if isinstance(outcome, Miss):
             nxt = MISS_NEXT.get(outcome.reason, "Next: a clerk should read the miss reason.")
+            suggest_line = _suggest_html(query, vocab_df)
             cards.append(
                 '<article class="card">'
                 f'<div class="row"><h2 class="query">{qtext}</h2>'
@@ -107,6 +148,7 @@ def render_report(
                 f'<p class="meta">{query_id}</p>'
                 f'<p class="miss-reason">{html.escape(outcome.reason)}</p>'
                 f'<p class="miss-next">{html.escape(nxt)}</p>'
+                f"{suggest_line}"
                 "</article>"
             )
             continue
@@ -166,6 +208,7 @@ def render_report(
     </header>
     {operator_close_html(summary)}
     <section class="kpis">{kpis}</section>
+    {_facet_strip()}
     {chart_row(
         donut("Hit rate", [
             ("Hits", summary.hits, PALETTE["ok"]),

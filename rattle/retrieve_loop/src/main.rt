@@ -11,38 +11,20 @@ const STOP: &[&str] = &[
 ];
 
 #[derive(Clone)]
-struct Passage {
-    doc_id: String,
-    index: i32,
-    text: String,
-}
+struct Passage { doc_id: String, index: i32, text: String }
 
 #[derive(Clone)]
 struct Hit {
-    doc_id: String,
-    passage_index: i32,
-    score: f64,
-    snippet: String,
-    span_start: i32,
-    span_end: i32,
-    has_span: bool,
-    confidence: f64,
+    doc_id: String, passage_index: i32, score: f64, snippet: String,
+    span_start: i32, span_end: i32, has_span: bool, confidence: f64,
 }
 
 struct QueryRow {
-    id: String,
-    query: String,
-    golden: bool,
-    window: Option<i32>,
-    record_type: String,
-    date_from: String,
-    date_to: String,
+    id: String, query: String, golden: bool, window: Option<i32>,
+    record_type: String, date_from: String, date_to: String,
 }
 
-struct CatalogRow {
-    record_type: String,
-    date: String,
-}
+struct CatalogRow { record_type: String, date: String }
 
 #[derive(Clone)]
 enum Json {
@@ -55,109 +37,65 @@ enum Json {
 }
 
 fn skip_ws(t: &[u8], i: &mut usize) {
-    while *i < t.len() && t[*i].is_ascii_whitespace() {
-        *i += 1;
-    }
+    while *i < t.len() && t[*i].is_ascii_whitespace() { *i += 1; }
 }
 
 fn parse_string(t: &[u8], i: &mut usize) -> String {
-    if *i >= t.len() || t[*i] != b'"' {
-        panic!("expected string");
-    }
+    if *i >= t.len() || t[*i] != b'"' { panic!("expected string"); }
     *i += 1;
     let mut out = String::new();
     while *i < t.len() && t[*i] != b'"' {
-        if t[*i] == b'\\' && *i + 1 < t.len() {
-            *i += 1;
-        }
+        if t[*i] == b'\\' && *i + 1 < t.len() { *i += 1; }
         out.push(t[*i] as char);
         *i += 1;
     }
-    if *i >= t.len() {
-        panic!("unterminated string");
-    }
+    if *i >= t.len() { panic!("unterminated string"); }
     *i += 1;
     out
 }
 
 fn parse_value(t: &[u8], i: &mut usize) -> Json {
     skip_ws(t, i);
-    if *i >= t.len() {
-        panic!("unexpected end of json");
-    }
-    if t[*i] == b'"' {
-        return Json::Str(parse_string(t, i));
-    }
-    if t[*i] == b'{' {
+    if *i >= t.len() { panic!("unexpected end of json"); }
+    let c = t[*i];
+    if c == b'"' { return Json::Str(parse_string(t, i)); }
+    if c == b'{' || c == b'[' {
+        let is_obj = c == b'{';
+        let close = if is_obj { b'}' } else { b']' };
         *i += 1;
-        let mut obj = Vec::new();
         skip_ws(t, i);
-        if *i < t.len() && t[*i] == b'}' {
+        let mut pairs: Vec<(String, Json)> = Vec::new();
+        let mut arr: Vec<Json> = Vec::new();
+        if *i < t.len() && t[*i] == close {
             *i += 1;
-            return Json::Obj(obj);
+            return if is_obj { Json::Obj(pairs) } else { Json::Arr(arr) };
         }
         loop {
             skip_ws(t, i);
-            let key = parse_string(t, i);
+            if is_obj {
+                let key = parse_string(t, i);
+                skip_ws(t, i);
+                if *i >= t.len() || t[*i] != b':' { panic!("expected colon"); }
+                *i += 1;
+                pairs.push((key, parse_value(t, i)));
+            } else {
+                arr.push(parse_value(t, i));
+            }
             skip_ws(t, i);
-            if *i >= t.len() || t[*i] != b':' {
-                panic!("expected colon");
-            }
-            *i += 1;
-            obj.push((key, parse_value(t, i)));
-            skip_ws(t, i);
-            if *i < t.len() && t[*i] == b',' {
+            if *i < t.len() && t[*i] == b',' { *i += 1; continue; }
+            if *i < t.len() && t[*i] == close {
                 *i += 1;
-                continue;
-            }
-            if *i < t.len() && t[*i] == b'}' {
-                *i += 1;
-                return Json::Obj(obj);
-            }
-            panic!("expected comma or closing brace");
-        }
-    }
-    if t[*i] == b'[' {
-        *i += 1;
-        let mut arr = Vec::new();
-        skip_ws(t, i);
-        if *i < t.len() && t[*i] == b']' {
-            *i += 1;
-            return Json::Arr(arr);
-        }
-        loop {
-            arr.push(parse_value(t, i));
-            skip_ws(t, i);
-            if *i < t.len() && t[*i] == b',' {
-                *i += 1;
-                continue;
-            }
-            if *i < t.len() && t[*i] == b']' {
-                *i += 1;
-                return Json::Arr(arr);
+                return if is_obj { Json::Obj(pairs) } else { Json::Arr(arr) };
             }
             panic!("expected comma or closing bracket");
         }
     }
-    if t[*i..].starts_with(b"true") {
-        *i += 4;
-        return Json::Bool(true);
-    }
-    if t[*i..].starts_with(b"false") {
-        *i += 5;
-        return Json::Bool(false);
-    }
-    if t[*i..].starts_with(b"null") {
-        *i += 4;
-        return Json::Null;
-    }
+    if t[*i..].starts_with(b"true") { *i += 4; return Json::Bool(true); }
+    if t[*i..].starts_with(b"false") { *i += 5; return Json::Bool(false); }
+    if t[*i..].starts_with(b"null") { *i += 4; return Json::Null; }
     let start = *i;
-    if t[*i] == b'-' {
-        *i += 1;
-    }
-    while *i < t.len() && (t[*i].is_ascii_digit() || t[*i] == b'.') {
-        *i += 1;
-    }
+    if t[*i] == b'-' { *i += 1; }
+    while *i < t.len() && (t[*i].is_ascii_digit() || t[*i] == b'.') { *i += 1; }
     let raw = std::str::from_utf8(&t[start..*i]).unwrap_or("0");
     Json::Num(raw.parse::<f64>().unwrap_or(0.0))
 }
@@ -227,29 +165,19 @@ fn ingest_corpus(corpus_dir: &Path) -> Vec<Passage> {
     if let Ok(entries) = fs::read_dir(corpus_dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            if path.extension().and_then(|s| s.to_str()) == Some("txt") {
-                files.push(path);
-            }
+            if path.extension().and_then(|s| s.to_str()) == Some("txt") { files.push(path); }
         }
     }
     files.sort();
     let mut passages = Vec::new();
     for path in files {
-        let doc_id = path
-            .file_stem()
-            .and_then(|s| s.to_str())
-            .unwrap_or("")
-            .to_string();
+        let doc_id = path.file_stem().and_then(|s| s.to_str()).unwrap_or("").to_string();
         let body = fs::read_to_string(&path).unwrap_or_else(|_| {
             eprintln!("cannot open {}", path.display());
             std::process::exit(1);
         });
         for (index, text) in split_passages(&body).into_iter().enumerate() {
-            passages.push(Passage {
-                doc_id: doc_id.clone(),
-                index: index as i32,
-                text,
-            });
+            passages.push(Passage { doc_id: doc_id.clone(), index: index as i32, text });
         }
     }
     passages
@@ -257,20 +185,14 @@ fn ingest_corpus(corpus_dir: &Path) -> Vec<Passage> {
 
 fn load_catalog(path: &Path) -> HashMap<String, CatalogRow> {
     let mut catalog = HashMap::new();
-    let text = match fs::read_to_string(path) {
-        Ok(t) => t,
-        Err(_) => return catalog,
-    };
+    let text = match fs::read_to_string(path) { Ok(t) => t, Err(_) => return catalog };
     let mut i = 0;
     let root = parse_value(text.as_bytes(), &mut i);
     if let Some(Json::Arr(docs)) = field(&root, "documents") {
         for row in docs {
             catalog.insert(
                 json_str(row, "doc_id"),
-                CatalogRow {
-                    record_type: json_str(row, "record_type"),
-                    date: json_str(row, "date"),
-                },
+                CatalogRow { record_type: json_str(row, "record_type"), date: json_str(row, "date") },
             );
         }
     }
@@ -293,12 +215,8 @@ fn load_queries(path: &Path) -> Vec<QueryRow> {
                 _ => None,
             };
             rows.push(QueryRow {
-                id: json_str(row, "id"),
-                query: json_str(row, "query"),
-                golden,
-                window,
-                record_type: json_str(row, "record_type"),
-                date_from: json_str(row, "date_from"),
+                id: json_str(row, "id"), query: json_str(row, "query"), golden, window,
+                record_type: json_str(row, "record_type"), date_from: json_str(row, "date_from"),
                 date_to: json_str(row, "date_to"),
             });
         }
@@ -367,12 +285,8 @@ fn tightest_span(positions: &HashMap<String, Vec<i32>>, terms: &[String]) -> Opt
         let mut start_at = 0usize;
         let mut end_at = 0usize;
         for k in 1..current.len() {
-            if current[k] < current[start_at] {
-                start_at = k;
-            }
-            if current[k] > current[end_at] {
-                end_at = k;
-            }
+            if current[k] < current[start_at] { start_at = k; }
+            if current[k] > current[end_at] { end_at = k; }
         }
         let start = current[start_at];
         let end = current[end_at];
@@ -400,13 +314,8 @@ fn covers_window(
     window: i32,
 ) -> bool {
     let needed = unique_terms(terms);
-    if needed.is_empty() || span.is_none() {
-        return false;
-    }
-    if needed
-        .iter()
-        .any(|term| positions.get(term).map(|v| v.is_empty()).unwrap_or(true))
-    {
+    if needed.is_empty() || span.is_none() { return false; }
+    if needed.iter().any(|term| positions.get(term).map(|v| v.is_empty()).unwrap_or(true)) {
         return false;
     }
     let (start, end) = span.unwrap();
@@ -434,13 +343,9 @@ fn bm25_score(
     avgdl: f64,
     df: &HashMap<String, i32>,
 ) -> f64 {
-    if query_terms.is_empty() || tokens.is_empty() || n_docs <= 0.0 || avgdl <= 0.0 {
-        return 0.0;
-    }
+    if query_terms.is_empty() || tokens.is_empty() || n_docs <= 0.0 || avgdl <= 0.0 { return 0.0; }
     let mut counts: HashMap<String, i32> = HashMap::new();
-    for tok in tokens {
-        *counts.entry(tok.clone()).or_insert(0) += 1;
-    }
+    for tok in tokens { *counts.entry(tok.clone()).or_insert(0) += 1; }
     let dl = tokens.len() as f64;
     let mut score = 0.0;
     for term in unique_terms(query_terms) {
@@ -459,7 +364,7 @@ fn bm25_score(
 fn retrieve(
     query: &str,
     passages: &[Passage],
-    top_k: usize,
+    top_k: i32,
     window: Option<i32>,
     record_type: &str,
     date_from: &str,
@@ -520,18 +425,15 @@ fn retrieve(
             .then(a.doc_id.cmp(&b.doc_id))
             .then(a.passage_index.cmp(&b.passage_index))
     });
-    hits.truncate(top_k);
+    if top_k >= 0 && hits.len() > top_k as usize {
+        hits.truncate(top_k as usize);
+    }
     hits
 }
 
 fn miss_reason(
-    query: &str,
-    passages: &[Passage],
-    catalog: &HashMap<String, CatalogRow>,
-    window: Option<i32>,
-    record_type: &str,
-    date_from: &str,
-    date_to: &str,
+    query: &str, passages: &[Passage], catalog: &HashMap<String, CatalogRow>,
+    window: Option<i32>, record_type: &str, date_from: &str, date_to: &str,
 ) -> String {
     if !retrieve(query, passages, 1, window, record_type, date_from, date_to, catalog).is_empty() {
         return String::new();
@@ -539,15 +441,11 @@ fn miss_reason(
     let mut pool: Vec<Passage> = passages.to_vec();
     if !record_type.is_empty() {
         pool.retain(|p| passage_allowed(p, catalog, record_type, "", ""));
-        if pool.is_empty() {
-            return "no type match".to_string();
-        }
+        if pool.is_empty() { return "no type match".to_string(); }
     }
     if !date_from.is_empty() || !date_to.is_empty() {
         pool.retain(|p| passage_allowed(p, catalog, "", date_from, date_to));
-        if pool.is_empty() {
-            return "out of range".to_string();
-        }
+        if pool.is_empty() { return "out of range".to_string(); }
     }
     "no term hit".to_string()
 }
@@ -589,23 +487,145 @@ fn highlight_terms(text: &str, terms: &HashSet<String>) -> String {
     out
 }
 
-fn print_hit(hit: &Hit, query: &str) {
+fn print_hit(hit: &Hit, query: &str, context: i32) {
     let terms: HashSet<String> = tokenize(query).into_iter().collect();
-    println!(
-        "{}\tscore={:.4}\tconfidence={:.2}\t{}",
-        citation(hit),
-        hit.score,
-        hit.confidence,
-        highlight_terms(&collapse_ws(&hit.snippet), &terms)
-    );
+    let mut body = collapse_ws(&hit.snippet);
+    if context >= 0 { body = excerpt(&body, query, context); }
+    println!("{}\tscore={:.4}\tconfidence={:.2}\t{}", citation(hit), hit.score, hit.confidence, highlight_terms(&body, &terms));
 }
+
+fn edit_distance(left: &str, right: &str, limit: usize) -> usize {
+    if left == right { return 0; }
+    let l: Vec<char> = left.chars().collect();
+    let r: Vec<char> = right.chars().collect();
+    let diff = if l.len() > r.len() { l.len() - r.len() } else { r.len() - l.len() };
+    if diff > limit { return limit + 1; }
+    let mut prev: Vec<usize> = (0..=r.len()).collect();
+    for i in 1..=l.len() {
+        let mut cur = vec![i; r.len() + 1];
+        let mut row_min = i;
+        for j in 1..=r.len() {
+            let cost = if l[i - 1] == r[j - 1] { 0 } else { 1 };
+            let val = (prev[j] + 1).min(cur[j - 1] + 1).min(prev[j - 1] + cost);
+            cur[j] = val;
+            row_min = row_min.min(val);
+        }
+        if row_min > limit { return limit + 1; }
+        prev = cur;
+    }
+    prev[r.len()]
+}
+
+fn corpus_df(passages: &[Passage]) -> HashMap<String, i32> {
+    let mut df: HashMap<String, i32> = HashMap::new();
+    for passage in passages {
+        let seen: HashSet<String> = tokenize(&passage.text).into_iter().collect();
+        for term in seen { *df.entry(term).or_insert(0) += 1; }
+    }
+    df
+}
+
+fn suggest_terms(query: &str, df: &HashMap<String, i32>) -> Vec<(String, Vec<String>)> {
+    let mut rows: Vec<(String, Vec<String>)> = Vec::new();
+    for term in tokenize(query) {
+        if df.contains_key(&term) { continue; }
+        let max_dist = if term.len() >= 3 { 1 } else { 0 };
+        let mut keyed: Vec<(i32, usize, i32, String)> = Vec::new();
+        for (word, freq) in df.iter() {
+            if word == &term { continue; }
+            let is_prefix = term.len() >= 3 && word.starts_with(&term);
+            let dist = edit_distance(&term, word, max_dist);
+            if (!is_prefix && dist > max_dist) || dist > 2 { continue; }
+            keyed.push((if is_prefix { 0 } else { 1 }, dist, -*freq, word.clone()));
+        }
+        keyed.sort();
+        let picks: Vec<String> = keyed.into_iter().take(2).map(|item| item.3).collect();
+        if !picks.is_empty() { rows.push((term, picks)); }
+    }
+    rows
+}
+
+fn print_suggest_lines(rows: &[(String, Vec<String>)]) {
+    for (term, picks) in rows { println!("suggest\t{}\t{}", term, picks.join("|")); }
+}
+
+fn print_facets(hits: &[Hit], catalog: &HashMap<String, CatalogRow>) {
+    let mut types: HashMap<String, i32> = HashMap::new();
+    let mut years: HashMap<String, i32> = HashMap::new();
+    for hit in hits {
+        let mut kind = "unknown".to_string();
+        let mut year = "unknown".to_string();
+        if let Some(meta) = catalog.get(&hit.doc_id) {
+            if !meta.record_type.is_empty() { kind = meta.record_type.clone(); }
+            if meta.date.len() >= 4 { year = meta.date[..4].to_string(); }
+        }
+        *types.entry(kind).or_insert(0) += 1;
+        *years.entry(year).or_insert(0) += 1;
+    }
+    for (name, counts) in [("record_type", &types), ("year", &years)] {
+        let mut rows: Vec<(&String, &i32)> = counts.iter().collect();
+        rows.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
+        for (value, count) in rows { println!("facet\t{}\t{}\t{}", name, value, count); }
+    }
+}
+
+fn word_spans(text: &str) -> Vec<(usize, usize)> {
+    let bytes = text.as_bytes();
+    let mut out = Vec::new();
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i].is_ascii_alphanumeric() {
+            let start = i;
+            while i < bytes.len() && bytes[i].is_ascii_alphanumeric() { i += 1; }
+            out.push((start, i));
+        } else { i += 1; }
+    }
+    out
+}
+
+fn excerpt(snippet: &str, query: &str, context: i32) -> String {
+    let text = collapse_ws(snippet);
+    if context < 0 || text.is_empty() { return text; }
+    let matches = word_spans(&text);
+    if matches.is_empty() { return text; }
+    let words: Vec<String> = matches.iter().map(|(s, e)| text[*s..*e].to_ascii_lowercase()).collect();
+    let positions = term_positions(&words);
+    let span = match tightest_span(&positions, &tokenize(query)) {
+        Some(pair) => pair,
+        None => return text,
+    };
+    let first = (span.0 - context).max(0) as usize;
+    let last = (span.1 + context).min(matches.len() as i32 - 1) as usize;
+    let finish = if last + 1 < matches.len() { matches[last].1 } else { text.len() };
+    let mut out = text[matches[first].0..finish].trim().to_string();
+    if first > 0 { out = format!("\u{2026} {}", out); }
+    if last + 1 < matches.len() { out = format!("{} \u{2026}", out); }
+    out
+}
+
+fn page_slice(hits: &[Hit], page: Option<i32>, size_in: Option<i32>, top_k: usize) -> (Vec<Hit>, String) {
+    let size = size_in.unwrap_or(top_k as i32).max(1);
+    let number = page.unwrap_or(1).max(1);
+    let total = hits.len() as i32;
+    let pages = if total > 0 { (total + size - 1) / size } else { 0 };
+    let from = (number - 1) * size;
+    let mut shown: Vec<Hit> = Vec::new();
+    let mut i = from;
+    while i < from + size && i < total {
+        if i >= 0 { shown.push(hits[i as usize].clone()); }
+        i += 1;
+    }
+    let line = format!("page\t{}/{}\tsize={}\tshown={}\ttotal={}", number, pages, size, shown.len(), total);
+    (shown, line)
+}
+
 
 struct Args {
     query: String,
     corpus: PathBuf,
     catalog: PathBuf,
     queries: PathBuf,
-    top_k: usize,
+    top_k: i32,
     window: Option<i32>,
     record_type: String,
     date_from: String,
@@ -614,6 +634,11 @@ struct Args {
     batch: bool,
     html: bool,
     counts: bool,
+    suggest: bool,
+    facets: bool,
+    context: i32,
+    page: Option<i32>,
+    page_size: Option<i32>,
 }
 
 fn parse_args() -> Args {
@@ -623,15 +648,9 @@ fn parse_args() -> Args {
         corpus: PathBuf::from("fixtures/corpus"),
         catalog: PathBuf::from("fixtures/catalog.json"),
         queries: PathBuf::from("fixtures/queries.json"),
-        top_k: 3,
-        window: None,
-        record_type: String::new(),
-        date_from: String::new(),
-        date_to: String::new(),
-        golden: false,
-        batch: false,
-        html: false,
-        counts: false,
+        top_k: 3, window: None, record_type: String::new(), date_from: String::new(),
+        date_to: String::new(), golden: false, batch: false, html: false, counts: false,
+        suggest: false, facets: false, context: -1, page: None, page_size: None,
     };
     let mut i = 0;
     while i < raw.len() {
@@ -657,17 +676,15 @@ fn parse_args() -> Args {
             "--batch" => args.batch = true,
             "--html" => args.html = true,
             "--counts" => args.counts = true,
-            other if other.starts_with('-') => {
-                eprintln!("unknown flag {other}");
-                std::process::exit(2);
-            }
+            "--suggest" => args.suggest = true,
+            "--facets" => args.facets = true,
+            "--context" => args.context = take("--context").parse().unwrap_or(-1),
+            "--page" => args.page = Some(take("--page").parse().unwrap_or(1)),
+            "--page-size" => args.page_size = Some(take("--page-size").parse().unwrap_or(0)),
+            other if other.starts_with('-') => { eprintln!("unknown flag {other}"); std::process::exit(2); }
             other => {
-                if args.query.is_empty() {
-                    args.query = other.to_string();
-                } else {
-                    args.query.push(' ');
-                    args.query.push_str(other);
-                }
+                if !args.query.is_empty() { args.query.push(' '); }
+                args.query.push_str(other);
             }
         }
         i += 1;
@@ -681,68 +698,56 @@ fn main() {
     let catalog = load_catalog(&args.catalog);
     if args.batch {
         let rows = load_queries(&args.queries);
+        let vocab = corpus_df(&passages);
         let mut hits_n = 0usize;
         let mut misses = 0usize;
         let mut conf_sum = 0.0;
         let mut weakest = String::new();
         let mut weakest_conf = 0.0;
         let mut have_weak = false;
+        let use_pages = args.page.is_some() || args.page_size.is_some();
         for row in &rows {
-            let hits = retrieve(
-                &row.query,
-                &passages,
-                args.top_k,
-                row.window,
-                &row.record_type,
-                &row.date_from,
-                &row.date_to,
-                &catalog,
-            );
-            if !args.counts {
-                println!("query\t{}", row.query);
-            }
+            let hits = retrieve(&row.query, &passages, -1, row.window, &row.record_type, &row.date_from, &row.date_to, &catalog);
             if !hits.is_empty() {
                 hits_n += 1;
                 conf_sum += hits[0].confidence;
-                if !have_weak
-                    || hits[0].confidence < weakest_conf
-                    || (hits[0].confidence == weakest_conf && row.id < weakest)
-                {
+                if !have_weak || hits[0].confidence < weakest_conf || (hits[0].confidence == weakest_conf && row.id < weakest) {
                     weakest = row.id.clone();
                     weakest_conf = hits[0].confidence;
                     have_weak = true;
                 }
                 if !args.counts {
-                    for hit in &hits {
-                        print_hit(hit, &row.query);
+                    let mut shown: Vec<Hit> = Vec::new();
+                    let mut line: Option<String> = None;
+                    if use_pages {
+                        let (sliced, text) = page_slice(&hits, args.page, args.page_size, args.top_k);
+                        shown = sliced;
+                        line = Some(text);
+                    } else {
+                        let mut i = 0usize;
+                        while i < hits.len() && i < args.top_k { shown.push(hits[i].clone()); i += 1; }
                     }
+                    match line {
+                        Some(text) => println!("{text}"),
+                        None => println!("query\t{}", row.query),
+                    }
+                    for hit in &shown { print_hit(hit, &row.query, args.context); }
+                    if args.suggest { print_suggest_lines(&suggest_terms(&row.query, &vocab)); }
+                    if args.facets { print_facets(&hits, &catalog); }
                 }
                 continue;
             }
             misses += 1;
             if !args.counts {
-                let reason = miss_reason(
-                    &row.query,
-                    &passages,
-                    &catalog,
-                    row.window,
-                    &row.record_type,
-                    &row.date_from,
-                    &row.date_to,
-                );
+                let reason = miss_reason(&row.query, &passages, &catalog, row.window, &row.record_type, &row.date_from, &row.date_to);
+                if !use_pages { println!("query\t{}", row.query); }
                 println!("missing\t{}\t{}\t{}", row.id, reason, row.query);
+                if args.suggest { print_suggest_lines(&suggest_terms(&row.query, &vocab)); }
             }
         }
         let mean = if hits_n == 0 { 0.0 } else { conf_sum / hits_n as f64 };
         let weak = if have_weak { weakest } else { "none".to_string() };
-        println!(
-            "summary\tqueries={}\thits={}\tmisses={}\tmean_confidence={:.2}\tweakest={}",
-            rows.len(),
-            hits_n,
-            misses,
-            mean,
-            weak
-        );
+        println!("summary\tqueries={}\thits={}\tmisses={}\tmean_confidence={:.2}\tweakest={}", rows.len(), hits_n, misses, mean, weak);
         std::process::exit(if misses == 0 { 0 } else { 1 });
     }
 
@@ -755,42 +760,38 @@ fn main() {
             }
         }
     }
-    let hits = retrieve(
-        &query,
-        &passages,
-        args.top_k,
-        args.window,
-        &args.record_type,
-        &args.date_from,
-        &args.date_to,
-        &catalog,
-    );
-    if !args.counts {
-        println!("query\t{query}");
+    let use_pages = args.page.is_some() || args.page_size.is_some();
+    let hits = retrieve(&query, &passages, if use_pages { -1 } else { args.top_k as i32 }, args.window, &args.record_type, &args.date_from, &args.date_to, &catalog);
+    let mut shown: Vec<Hit> = Vec::new();
+    let mut line: Option<String> = None;
+    if use_pages {
+        let (sliced, text) = page_slice(&hits, args.page, args.page_size, args.top_k);
+        shown = sliced;
+        line = Some(text);
+    } else {
+        let mut i = 0usize;
+        while i < hits.len() && i < args.top_k { shown.push(hits[i].clone()); i += 1; }
     }
     if hits.is_empty() {
         if args.counts {
             println!("hits\t0");
         } else {
-            let reason = miss_reason(
-                &query,
-                &passages,
-                &catalog,
-                args.window,
-                &args.record_type,
-                &args.date_from,
-                &args.date_to,
-            );
+            match &line { Some(text) => println!("{text}"), None => println!("query\t{query}") }
+            let reason = miss_reason(&query, &passages, &catalog, args.window, &args.record_type, &args.date_from, &args.date_to);
             println!("missing\tad-hoc\t{reason}\t{query}");
+            if args.suggest { print_suggest_lines(&suggest_terms(&query, &corpus_df(&passages))); }
         }
         std::process::exit(1);
     }
     if args.counts {
-        println!("hits\t{}", hits.len());
+        println!("hits\t{}", shown.len());
+        if shown.is_empty() { std::process::exit(1); }
         return;
     }
-    for hit in &hits {
-        print_hit(hit, &query);
-    }
+    match &line { Some(text) => println!("{text}"), None => println!("query\t{query}") }
+    for hit in &shown { print_hit(hit, &query, args.context); }
+    if args.suggest { print_suggest_lines(&suggest_terms(&query, &corpus_df(&passages))); }
+    if args.facets { print_facets(&hits, &catalog); }
+    if shown.is_empty() { std::process::exit(1); }
     let _ = args.html;
 }

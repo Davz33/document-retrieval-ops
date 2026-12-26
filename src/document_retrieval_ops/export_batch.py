@@ -1,4 +1,4 @@
-"""Batch export as JSONL or TSV."""
+"""Batch export as JSONL, TSV, or CSV."""
 
 from __future__ import annotations
 
@@ -63,4 +63,54 @@ def write_batch_tsv(
                     "",
                 ]
             )
+    return path
+
+
+def write_batch_csv(
+    rows: list[dict[str, object]],
+    outcomes: list[tuple[str, list[Hit] | Miss]],
+    path: Path,
+) -> Path:
+    """One row per query and hit, with the miss reason on misses."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(
+            [
+                "query_id",
+                "query",
+                "status",
+                "rank",
+                "citation",
+                "doc_id",
+                "record_type",
+                "score",
+                "confidence",
+                "snippet",
+                "reason",
+            ]
+        )
+        for row, (query, outcome) in zip(rows, outcomes, strict=True):
+            query_id = str(row["id"])
+            if isinstance(outcome, Miss):
+                writer.writerow(
+                    [query_id, query, "miss", "", "", "", "", "", "", "", outcome.reason]
+                )
+                continue
+            for rank, hit in enumerate(outcome, start=1):
+                writer.writerow(
+                    [
+                        query_id,
+                        query,
+                        "hit",
+                        rank,
+                        hit.citation,
+                        hit.doc_id,
+                        "",
+                        f"{hit.score:.4f}",
+                        f"{hit.confidence:.2f}",
+                        " ".join(hit.snippet.split()),
+                        "",
+                    ]
+                )
     return path

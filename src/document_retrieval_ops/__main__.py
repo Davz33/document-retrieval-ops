@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from document_retrieval_ops.bench import main as bench_main
-from document_retrieval_ops.loop import main as loop_main
+from document_retrieval_ops.cli import main as loop_main
 
 ROOT = Path(__file__).resolve().parents[2]
 

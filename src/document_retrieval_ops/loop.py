@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from document_retrieval_ops.highlight import highlight_terminal
+from document_retrieval_ops.tokens import STOPWORDS, TOKEN_RE, tokenize
 from document_retrieval_ops.scoring import (
     bm25_term_explains,
     format_explain_lines,
@@ -28,26 +29,6 @@ CATALOG_PATH = ROOT / "fixtures" / "catalog.json"
 # Lucene / Elasticsearch defaults. k1 saturates term frequency; b scales length.
 K1 = 1.2
 B = 0.75
-
-TOKEN_RE = re.compile(r"[a-z0-9]+")
-STOPWORDS = frozenset(
-    {
-        "a",
-        "an",
-        "and",
-        "are",
-        "for",
-        "how",
-        "in",
-        "is",
-        "of",
-        "on",
-        "or",
-        "the",
-        "to",
-    }
-)
-
 
 @dataclass(frozen=True)
 class Passage:
@@ -79,10 +60,6 @@ class Hit:
         if self.span_start is None or self.span_end is None:
             return base
         return f"{base}:{self.span_start}-{self.span_end}"
-
-
-def tokenize(text: str) -> list[str]:
-    return [tok for tok in TOKEN_RE.findall(text.lower()) if tok not in STOPWORDS]
 
 
 def split_passages(text: str) -> list[str]:
@@ -268,7 +245,7 @@ def _apply_min_confidence(hits: list[Hit], min_confidence: float | None) -> list
 def retrieve(
     query: str,
     passages: list[Passage] | None = None,
-    top_k: int = 3,
+    top_k: int | None = 3,
     window: int | None = None,
     record_type: str | None = None,
     date_from: str | None = None,
@@ -311,14 +288,15 @@ def retrieve(
             )
         )
     hits.sort(key=lambda hit: (-hit.score, hit.doc_id, hit.passage_index))
-    hits = hits[:top_k]
+    if top_k is not None:
+        hits = hits[:top_k]
     return _apply_min_confidence(hits, min_confidence)
 
 
 def run_query(
     query: str,
     corpus_dir: Path | None = None,
-    top_k: int = 3,
+    top_k: int | None = 3,
     window: int | None = None,
     record_type: str | None = None,
     date_from: str | None = None,
@@ -549,216 +527,9 @@ def format_hit(hit: Hit, query: str = "") -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        prog="document_retrieval_ops",
-        description="Retrieve cited snippets from the fictional corpus.",
-    )
-    parser.add_argument("query", nargs="?", help="query text")
-    parser.add_argument("--corpus", type=Path, default=None)
-    parser.add_argument("--catalog", type=Path, default=None)
-    parser.add_argument("--queries", type=Path, default=None)
-    parser.add_argument("--top-k", type=int, default=3)
-    parser.add_argument("--type", dest="record_type", default=None)
-    parser.add_argument("--from", dest="date_from", default=None, help="ISO date, inclusive")
-    parser.add_argument("--to", dest="date_to", default=None, help="ISO date, inclusive")
-    parser.add_argument(
-        "--window",
-        type=int,
-        default=None,
-        help="keep a hit only when every query term sits inside this many tokens",
-    )
-    parser.add_argument(
-        "--golden",
-        action="store_true",
-        help="run the golden query from fixtures/queries.json",
-    )
-    parser.add_argument(
-        "--batch",
-        action="store_true",
-        help="run every query in fixtures/queries.json and print a summary",
-    )
-    parser.add_argument(
-        "--html",
-        action="store_true",
-        help="write .demo-output/batch-report.html",
-    )
-    parser.add_argument(
-        "--counts",
-        action="store_true",
-        help="print only the batch summary, or the hit count for one query",
-    )
-    parser.add_argument(
-        "--min-confidence",
-        type=float,
-        default=None,
-        metavar="RATIO",
-        help="drop hits whose term-coverage confidence is below this ratio (0–1)",
-    )
-    parser.add_argument(
-        "--no-phrase-boost",
-        action="store_true",
-        help="disable the consecutive-query bigram score boost",
-    )
-    parser.add_argument(
-        "--explain",
-        action="store_true",
-        help="print per-term BM25 contributions for each hit",
-    )
-    parser.add_argument(
-        "--export-jsonl",
-        type=Path,
-        default=None,
-        metavar="PATH",
-        help="write batch outcomes as JSONL",
-    )
-    parser.add_argument(
-        "--export-tsv",
-        type=Path,
-        default=None,
-        metavar="PATH",
-        help="write batch outcomes as TSV",
-    )
-    args = parser.parse_args(argv if argv is not None else sys.argv[1:])
-    phrase_boost = not args.no_phrase_boost
+    from document_retrieval_ops.cli import main as cli_main
 
-    passages = ingest_corpus(args.corpus)
-    catalog = load_catalog(args.catalog)
-    queries_path = args.queries
-    want_html = args.html or args.batch
-    if args.batch or (args.html and args.query is None and not args.golden):
-        rows = load_queries(queries_path)
-        outcomes, summary = run_batch(
-            rows,
-            passages,
-            catalog,
-            top_k=args.top_k,
-            min_confidence=args.min_confidence,
-            phrase_boost=phrase_boost,
-        )
-        if args.export_jsonl is not None:
-            from document_retrieval_ops.export_batch import write_batch_jsonl
-
-            write_batch_jsonl(rows, outcomes, args.export_jsonl)
-        if args.export_tsv is not None:
-            from document_retrieval_ops.export_batch import write_batch_tsv
-
-            write_batch_tsv(rows, outcomes, args.export_tsv)
-        if want_html:
-            from document_retrieval_ops.report import write_batch_report
-
-            write_batch_report(
-                rows, outcomes, summary, corpus_stats=summarize_corpus(passages)
-            )
-        if args.batch:
-            if not args.counts:
-                for query, outcome in outcomes:
-                    print(f"query\t{query}")
-                    if isinstance(outcome, Miss):
-                        print(format_miss(outcome))
-                        continue
-                    for hit in outcome:
-                        print(format_hit(hit, query))
-                        if args.explain:
-                            for line in explain_hit(
-                                query,
-                                hit,
-                                passages,
-                                catalog,
-                                phrase_boost=phrase_boost,
-                            ):
-                                print(line)
-            print(format_summary(summary))
-            return 0 if summary.misses == 0 else 1
-        if args.html and not args.batch:
-            print(format_summary(summary))
-            return 0 if summary.misses == 0 else 1
-
-    query = args.query
-    if args.golden or query is None:
-        golden = next(q for q in load_queries(queries_path) if q.get("golden"))
-        query = str(golden["query"])
-
-    hits = retrieve(
-        query,
-        passages,
-        top_k=args.top_k,
-        window=args.window,
-        record_type=args.record_type,
-        date_from=args.date_from,
-        date_to=args.date_to,
-        catalog=catalog,
-        min_confidence=args.min_confidence,
-        phrase_boost=phrase_boost,
-    )
-    if not args.counts:
-        print(f"query\t{query}")
-    if not hits:
-        reason = miss_reason(
-            query,
-            passages,
-            catalog,
-            window=args.window,
-            record_type=args.record_type,
-            date_from=args.date_from,
-            date_to=args.date_to,
-            min_confidence=args.min_confidence,
-            phrase_boost=phrase_boost,
-        )
-        if args.counts:
-            print("hits\t0")
-        else:
-            print(format_miss(Miss("ad-hoc", query, reason or "no term hit")))
-        if args.html:
-            from document_retrieval_ops.report import write_batch_report
-
-            miss = Miss("ad-hoc", query, reason or "no term hit")
-            write_batch_report(
-                [{"id": "ad-hoc", "query": query}],
-                [(query, miss)],
-                BatchSummary(
-                    queries=1,
-                    hits=0,
-                    misses=1,
-                    mean_confidence=0.0,
-                    weakest_id=None,
-                ),
-                corpus_stats=summarize_corpus(passages),
-            )
-        return 1
-    if args.counts:
-        print(f"hits\t{len(hits)}")
-        return 0
-    for hit in hits:
-        print(format_hit(hit, query))
-        if args.explain:
-            for line in explain_hit(
-                query,
-                hit,
-                passages,
-                catalog,
-                record_type=args.record_type,
-                date_from=args.date_from,
-                date_to=args.date_to,
-                phrase_boost=phrase_boost,
-            ):
-                print(line)
-    if args.html:
-        from document_retrieval_ops.report import write_batch_report
-
-        row = {"id": "ad-hoc", "query": query}
-        write_batch_report(
-            [row],
-            [(query, hits)],
-            BatchSummary(
-                queries=1,
-                hits=1,
-                misses=0,
-                mean_confidence=hits[0].confidence,
-                weakest_id="ad-hoc",
-            ),
-            corpus_stats=summarize_corpus(passages),
-        )
-    return 0
+    return cli_main(argv)
 
 
 if __name__ == "__main__":

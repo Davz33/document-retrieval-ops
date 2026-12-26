@@ -27,4 +27,6 @@ make -C cpp
 
 `--batch` runs `fixtures/queries.json` and prints the same summary line as Python. `--counts` prints only that summary, which the bench uses so a large generated corpus is not printed hit by hit.
 
+The round-3 flags match the Python kit: `--suggest` prints spelling and prefix neighbours, `--facets` prints record-type and year counts, `--context N` trims snippets around the tightest span, and `--page N --page-size S` slices ranked hits behind a `page` line. Source layout: `src/text.hpp` (files, tokens, catalog), `src/retrieval.hpp` (BM25, spans, citations, desk helpers), `src/main.cpp` (CLI).
+
 From the repo root, `pytest tests/test_cpp.py` compiles this binary and checks the golden fixtures.
