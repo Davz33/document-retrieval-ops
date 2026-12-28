@@ -5,14 +5,14 @@ from __future__ import annotations
 from html import escape
 
 PALETTE = {
-    "ok": "#2f6b4f",
-    "warn": "#9a5b12",
-    "bad": "#8f2d2d",
-    "accent": "#2c4a3a",
-    "alt": "#8b3a2a",
-    "muted": "#8a7a60",
+    "ok": "#2c6a52",
+    "warn": "#9a6418",
+    "bad": "#8e2f2a",
+    "accent": "#1f4d3a",
+    "alt": "#923a28",
+    "muted": "#8a7c66",
 }
-TRACK = "#e4d7bc"
+TRACK = "#e3d6ba"
 
 
 def donut(title: str, slices: list[tuple[str, float, str]]) -> str:

@@ -79,7 +79,9 @@ Golden query: `how long are signed contracts kept` cites `doc-retention-policy` 
 
 The batch report is the records-office close. It says how many queries cited a passage, lists catalogue facet counts by record type and file year, shows which misses a clerk still has to read, and gives the next action plus a spelling hint on each miss card. Hits keep the citation and the marked snippet.
 
-The workbench is the live search desk: suggestion panel, live facet chips, summary strip, chart cards, focused excerpts, pager, pinned-citation tray, data grid, and CSV download. It opens with its sidebar closed on a phone and a toggle button to reveal the search controls. A batch run still writes the HTML report.
+The workbench is the live search desk. A masthead carries the desk ledger (documents, passages, batch hit rate), then the current-query strip, a facet chip bar, and a two-column reading area: ranked record cards with record-type and year tags, confidence meters and highlighted excerpts on the left, a pinned-citation tray and spelling suggestions on the right. A signal-checks band below holds the slot donut, BM25 score bars and confidence histogram, then the sortable result grid and CSV download. Sidebar controls are grouped into Find, Read, and Hold & export. It opens with its sidebar closed on a phone and a toggle button to reveal the search controls. A batch run still writes the HTML report.
+
+Phone captures: `docs/screenshots/workbench-mobile.png` (sidebar closed) and `docs/screenshots/workbench-mobile-open.png` (controls open with a typo query).
 
 ## Three engines
 

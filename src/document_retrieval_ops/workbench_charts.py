@@ -5,13 +5,13 @@ from __future__ import annotations
 import math
 from html import escape
 
-HIT_COLOR = "#2f6b4f"
-TRACK = "#e4d7bc"
-GRID = "#d3c3a4"
-ACCENT = "#2c4a3a"
-ACCENT_ALT = "#8b3a2a"
-TEXT = "#2a2418"
-MUTED = "#6b5e48"
+HIT_COLOR = "#2c6a52"
+TRACK = "#e3d6ba"
+GRID = "#d9ccb0"
+ACCENT = "#1f4d3a"
+ACCENT_ALT = "#923a28"
+TEXT = "#1f241d"
+MUTED = "#6c6453"
 
 CONFIDENCE_EDGES = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
 CONFIDENCE_LABELS = ("0-.2", ".2-.4", ".4-.6", ".6-.8", ".8-1")
@@ -193,12 +193,14 @@ def _summary_html(
         )
         types_html = f'<p class="live-types">Returned types {chips}</p>'
     query_html = escape(query) if query else "Waiting for a query"
+    idle = "" if query else " is-idle"
     return (
         '<section class="live-summary">'
         '<div class="live-summary-main">'
         f"{pill}"
         "<div>"
-        f'<p class="live-query">{query_html}</p>'
+        f'<p class="live-filter-kicker">Current query</p>'
+        f'<p class="live-query{idle}">{query_html}</p>'
         f'<p class="live-filter">{escape(filter_line)}</p>'
         "</div>"
         "</div>"
@@ -212,7 +214,7 @@ def _summary_html(
     )
 
 
-def workbench_boards(
+def workbench_summary(
     rows: list[dict[str, str]],
     *,
     query: str,
@@ -221,7 +223,7 @@ def workbench_boards(
     min_confidence: float | None = 0.0,
     catalog: dict[str, dict[str, str]] | None = None,
 ) -> str:
-    """Summary strip plus three chart cards tied to the live query."""
+    """Live summary strip plus idle hint. Shared by the workbench and boards."""
     query = (query or "").strip()
     summary = summarize_rows(
         rows,
@@ -238,6 +240,27 @@ def workbench_boards(
             "Enter a query to fill the slots, score bars, and confidence spread.</p>"
             "</div>"
         )
+    return f'<div class="wb-live">{summary_html}</div>'
+
+
+def workbench_signal_band(
+    rows: list[dict[str, str]],
+    *,
+    query: str,
+    top_k: int,
+    record_type: str | None = "all",
+    min_confidence: float | None = 0.0,
+) -> str:
+    """Three chart cards tied to the live query. Empty until a query is typed."""
+    query = (query or "").strip()
+    if not query:
+        return ""
+    summary = summarize_rows(
+        rows,
+        top_k,
+        record_type=record_type,
+        min_confidence=min_confidence,
+    )
     returned = int(summary["returned"])
     requested = int(summary["requested"])
     open_slots = int(summary["open_slots"])
@@ -280,8 +303,42 @@ def workbench_boards(
         "</article>"
     )
     return (
-        '<div class="wb-live">'
-        f"{summary_html}"
-        f'<section class="workbench-charts">{donut_card}{score_card}{hist_card}</section>'
-        "</div>"
+        '<section class="signal-band" aria-label="Signal checks">'
+        '<div class="band-head"><h3>Signal checks</h3>'
+        f"<span>{returned} returned from {requested} requested slots</span></div>"
+        f'<div class="workbench-charts">{donut_card}{score_card}{hist_card}</div>'
+        "</section>"
     )
+
+
+def workbench_boards(
+    rows: list[dict[str, str]],
+    *,
+    query: str,
+    top_k: int,
+    record_type: str | None = "all",
+    min_confidence: float | None = 0.0,
+    catalog: dict[str, dict[str, str]] | None = None,
+) -> str:
+    """Summary strip plus three chart cards tied to the live query."""
+    query = (query or "").strip()
+    summary_html = workbench_summary(
+        rows,
+        query=query,
+        top_k=top_k,
+        record_type=record_type,
+        min_confidence=min_confidence,
+        catalog=catalog,
+    )
+    if not query:
+        return summary_html
+    summary_html = summary_html.replace('<div class="wb-live">', "", 1)
+    summary_html = summary_html.removesuffix("</div>")
+    band = workbench_signal_band(
+        rows,
+        query=query,
+        top_k=top_k,
+        record_type=record_type,
+        min_confidence=min_confidence,
+    )
+    return f'<div class="wb-live">{summary_html}{band}</div>'

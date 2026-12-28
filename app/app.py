@@ -10,7 +10,7 @@ import pandas as pd
 from shiny import reactive, render
 from shiny.express import input, ui
 
-from document_retrieval_ops.dashboard_theme import DASHBOARD_CSS
+from document_retrieval_ops.dashboard_theme import DASHBOARD_CSS, WORKBENCH_CSS
 from document_retrieval_ops.loop import load_catalog
 from document_retrieval_ops.workbench import (
     batch_metrics,
@@ -23,7 +23,7 @@ from document_retrieval_ops.workbench import (
     search_rows,
     search_total,
 )
-from document_retrieval_ops.workbench_charts import workbench_boards
+from document_retrieval_ops.workbench_charts import workbench_signal_band, workbench_summary
 from document_retrieval_ops.workbench_panels import (
     excerpt_panel,
     facet_panel,
@@ -34,7 +34,7 @@ from document_retrieval_ops.workbench_panels import (
 
 ui.page_opts(title="Lindenhof records search", fillable=False)
 ui.tags.style(DASHBOARD_CSS)
-ui.tags.style(".shiny-page, .bslib-page-sidebar { background: var(--canvas); color: var(--text); }")
+ui.tags.style(WORKBENCH_CSS)
 
 SIZE = catalog_size()
 METRICS = batch_metrics()
@@ -49,24 +49,30 @@ def _pinned_citations() -> set[str]:
 
 
 with ui.layout_sidebar():
-    with ui.sidebar(title="Search", open={"desktop": "open", "mobile": "closed"}):
-        ui.input_text("query", "Query", value="signed contracts kept")
-        ui.input_select("record_type", "Record type", TYPES)
-        ui.input_slider("top_k", "Hits per page", min=1, max=15, value=8)
-        ui.input_slider("min_confidence", "Min confidence", min=0, max=1, value=0, step=0.05)
-        ui.input_slider("context", "Excerpt words each side", min=4, max=24, value=10, step=1)
-        ui.input_select("suggestion", "Suggestions", choices=[""])
-        ui.input_action_button("apply_suggestion", "Apply suggestion", width="100%")
-        ui.input_numeric("page", "Page", value=1, min=1, step=1)
-        with ui.layout_columns(col_widths=[1, 1]):
-            ui.input_action_button("prev_page", "Prev", width="100%")
-            ui.input_action_button("next_page", "Next", width="100%")
-        ui.input_select("pin_pick", "Pin a hit", choices=[""])
-        ui.input_action_button("pin_hit", "Pin selected hit", width="100%")
-        ui.input_select("unpin_pick", "Pinned citation", choices=[""])
-        ui.input_action_button("unpin_hit", "Remove from pins", width="100%")
-        ui.input_action_button("clear_pins", "Clear all pins", width="100%")
-        ui.input_checkbox("pinned_only", "Show pinned hits only", value=False)
+    with ui.sidebar(title="Desk controls", open={"desktop": "open", "mobile": "closed"}):
+        with ui.div(class_="desk-group"):
+            ui.tags.p(ui.tags.span("01"), "Find", class_="desk-group-title")
+            ui.input_text("query", "Query", value="signed contracts kept")
+            ui.input_select("record_type", "Record type", TYPES)
+            ui.input_slider("min_confidence", "Min confidence", min=0, max=1, value=0, step=0.05)
+        with ui.div(class_="desk-group"):
+            ui.tags.p(ui.tags.span("02"), "Read", class_="desk-group-title")
+            ui.input_slider("top_k", "Hits per page", min=1, max=15, value=8)
+            ui.input_slider("context", "Excerpt words each side", min=4, max=24, value=10, step=1)
+            ui.input_select("suggestion", "Suggestions", choices=[""])
+            ui.input_action_button("apply_suggestion", "Apply suggestion", width="100%")
+            ui.input_numeric("page", "Page", value=1, min=1, step=1)
+            with ui.layout_columns(col_widths=[1, 1]):
+                ui.input_action_button("prev_page", "Prev", width="100%")
+                ui.input_action_button("next_page", "Next", width="100%")
+        with ui.div(class_="desk-group"):
+            ui.tags.p(ui.tags.span("03"), "Hold & export", class_="desk-group-title")
+            ui.input_select("pin_pick", "Pin a hit", choices=[""])
+            ui.input_action_button("pin_hit", "Pin selected hit", width="100%")
+            ui.input_select("unpin_pick", "Pinned citation", choices=[""])
+            ui.input_action_button("unpin_hit", "Remove from pins", width="100%")
+            ui.input_action_button("clear_pins", "Clear all pins", width="100%")
+            ui.input_checkbox("pinned_only", "Show pinned hits only", value=False)
         ui.markdown(
             "Okapi BM25 over the local corpus. MultiReQA found BM25 a strong "
             "retrieval baseline; this desk keeps that lexical path."
@@ -76,17 +82,25 @@ with ui.layout_sidebar():
         def download_hits():
             yield rows_to_csv(hits(), pinned=_pinned_citations())
 
-    ui.h2("Lindenhof Records Office — search desk")
-    ui.p(
-        f"Batch close: hit rate {METRICS['hit_rate']} on {METRICS['queries']} fixture queries. "
-        "Misses stay on the HTML batch report with the miss reason."
-    )
     ui.HTML(
-        '<section class="workbench-kpis kpis">'
-        f'<div class="kpi"><div class="label">Documents</div><div class="value">{SIZE["documents"]}</div></div>'
-        f'<div class="kpi"><div class="label">Passages</div><div class="value">{SIZE["passages"]}</div></div>'
-        f'<div class="kpi hits"><div class="label">Batch hit rate</div><div class="value">{METRICS["hit_rate"]}</div></div>'
-        "</section>"
+        '<header class="masthead">'
+        '<div class="masthead-top">'
+        '<span class="masthead-brand"><span class="seal">LR</span>Lindenhof Records Office · Basel</span>'
+        '<span class="masthead-date">Search desk · lexical BM25 · public corpus</span>'
+        "</div>"
+        '<div class="masthead-grid">'
+        "<div>"
+        "<h1>Lindenhof records <em>search</em></h1>"
+        '<p class="lede">Type a query to pull cited passages from the stacks. '
+        "Check the excerpt, pin what holds up, then download the rows.</p>"
+        "</div>"
+        '<dl class="desk-ledger">'
+        f'<div><dt>Documents</dt><dd>{SIZE["documents"]}</dd></div>'
+        f'<div><dt>Passages</dt><dd>{SIZE["passages"]}</dd></div>'
+        f'<div><dt>Batch hit rate</dt><dd>{METRICS["hit_rate"]}<small> on {METRICS["queries"]} queries</small></dd></div>'
+        "</dl>"
+        "</div>"
+        "</header>"
     )
 
     @reactive.calc
@@ -240,11 +254,21 @@ with ui.layout_sidebar():
         pinned_state.set([])
 
     @render.ui
-    def suggestion_box():
+    def live_summary():
         query = active_query()
-        if not query:
-            return ui.HTML("")
-        return ui.HTML(suggestion_panel(suggestions(), query))
+        floor = floor_value()
+        rows = hits() if query else []
+        return ui.HTML(
+            workbench_summary(
+                rows,
+                query=query,
+                top_k=page_size(),
+                record_type=input.record_type(),
+                min_confidence=floor,
+                catalog=CATALOG,
+            )
+        )
+
 
     @render.ui
     def facet_box():
@@ -257,70 +281,101 @@ with ui.layout_sidebar():
             record_type=input.record_type(),
             min_confidence=floor if floor > 0 else None,
         )
-        return ui.HTML(facet_panel(facets, total_hits()))
+        return ui.HTML(
+            facet_panel(facets, total_hits(), active_record_type=input.record_type())
+        )
+
+    with ui.div(class_="results-grid"):
+        with ui.div(class_="results-main"):
+
+            @render.ui
+            def excerpt_box():
+                query = active_query()
+                rows = hits() if query else []
+                label = (
+                    f"page {current_page()} of {max(total_pages(), 1)} · "
+                    f"{context_words()} words each side"
+                )
+                return ui.HTML(
+                    excerpt_panel(rows, query, _pinned_citations(), label, catalog=CATALOG)
+                )
+
+
+            @render.ui
+            def pager():
+                query = active_query()
+                if not query:
+                    return ui.HTML("")
+                return ui.HTML(
+                    pager_html(current_page(), total_pages(), total_hits(), page_size())
+                )
+
+
+        with ui.div(class_="results-rail"):
+
+            @render.ui
+            def pinned_box():
+                return ui.HTML(pinned_panel(pinned_state()))
+
+            @render.ui
+            def suggestion_box():
+                query = active_query()
+                if not query:
+                    return ui.HTML("")
+                return ui.HTML(suggestion_panel(suggestions(), query))
+
 
     @render.ui
-    def live_boards():
+    def signal_band():
         query = active_query()
         floor = floor_value()
         rows = hits() if query else []
         return ui.HTML(
-            workbench_boards(
+            workbench_signal_band(
                 rows,
                 query=query,
                 top_k=page_size(),
                 record_type=input.record_type(),
                 min_confidence=floor,
-                catalog=CATALOG,
             )
         )
 
-    @render.ui
-    def pager():
-        query = active_query()
-        if not query:
-            return ui.HTML("")
-        return ui.HTML(pager_html(current_page(), total_pages(), total_hits(), page_size()))
 
-    @render.ui
-    def excerpt_box():
-        query = active_query()
-        rows = hits() if query else []
-        label = f"page {current_page()} of {max(total_pages(), 1)} · {context_words()} words each side"
-        return ui.HTML(excerpt_panel(rows, query, _pinned_citations(), label))
+    with ui.div(class_="desk-table-block"):
+        ui.tags.div(
+            ui.tags.h2("Result grid"),
+            ui.tags.span("sortable columns · all hits on this page"),
+            class_="wb-card-head",
+        )
 
-    @render.ui
-    def pinned_box():
-        return ui.HTML(pinned_panel(pinned_state()))
-
-    @render.data_frame
-    def hit_table():
-        query = active_query()
-        if not query:
-            return render.DataGrid(
-                pd.DataFrame({"note": ["Type a query to search the records desk."]})
-            )
-        rows = hits()
-        if not rows:
-            return render.DataGrid(
-                pd.DataFrame(
-                    {
-                        "note": [
-                            "No hits for this query at the current type and confidence filters."
-                        ]
-                    }
+        @render.data_frame
+        def hit_table():
+            query = active_query()
+            if not query:
+                return render.DataGrid(
+                    pd.DataFrame({"note": ["Type a query to search the records desk."]})
                 )
-            )
-        marked = _pinned_citations()
-        slim = [
-            {
-                "citation": row.get("citation", ""),
-                "doc_id": row.get("doc_id", ""),
-                "score": row.get("score", ""),
-                "confidence": row.get("confidence", ""),
-                "snippet": row.get("snippet", ""),
-                "pinned": "yes" if row.get("citation") in marked else "no",
-            }
-            for row in rows
-        ]
-        return render.DataGrid(pd.DataFrame(slim), filters=True, height="420px")
+            rows = hits()
+            if not rows:
+                return render.DataGrid(
+                    pd.DataFrame(
+                        {
+                            "note": [
+                                "No hits for this query at the current type and confidence filters."
+                            ]
+                        }
+                    )
+                )
+            marked = _pinned_citations()
+            slim = [
+                {
+                    "citation": row.get("citation", ""),
+                    "doc_id": row.get("doc_id", ""),
+                    "score": row.get("score", ""),
+                    "confidence": row.get("confidence", ""),
+                    "snippet": row.get("snippet", ""),
+                    "pinned": "yes" if row.get("citation") in marked else "no",
+                }
+                for row in rows
+            ]
+            return render.DataGrid(pd.DataFrame(slim), filters=True, height="420px")
