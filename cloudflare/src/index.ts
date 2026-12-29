@@ -12,7 +12,7 @@ type ExportBindings = {
 
 const PORT = 8080;
 const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
-const PUBLIC_HOST = "document-retrieval-ops-workbench.telezueri.workers.dev";
+const PUBLIC_HOST = "document-retrieval-ops-workbench.workbench-demos.workers.dev";
 
 export class WorkbenchContainer extends DurableObject<Env> {
   private starting: Promise<void> | undefined;
@@ -32,11 +32,14 @@ export class WorkbenchContainer extends DurableObject<Env> {
     });
     await this.starting;
 
+    const publicUrl = new URL(request.url);
     const url = new URL(request.url);
     url.protocol = "http:";
     url.host = "container";
     const forwarded = new Request(url, request);
     forwarded.headers.delete("host");
+    forwarded.headers.set("x-forwarded-host", publicUrl.host);
+    forwarded.headers.set("x-forwarded-proto", publicUrl.protocol.slice(0, -1));
     return this.ctx.container!.getTcpPort(PORT).fetch(forwarded);
   }
 

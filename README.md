@@ -10,7 +10,7 @@ The office name is still Lindenhof Records Office, Basel. Five golden files keep
 
 The loop is lexical. It does not call a model and it does not talk to a network.
 
-Live demo: <https://document-retrieval-ops-workbench.telezueri.workers.dev> — Cloudflare-hosted Shiny search workbench (Cloudflare Containers; wakes on the first request after idle).
+Live demo: <https://document-retrieval-ops-workbench.workbench-demos.workers.dev> — Cloudflare-hosted Shiny search workbench (Cloudflare Containers; wakes on the first request after idle).
 
 ## Quick start
 
